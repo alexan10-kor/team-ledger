@@ -81,15 +81,6 @@ Keep one shared record of the team's work, in whatever store you already use (JS
 
 Changing fields carry their history: when a value is corrected, close the old one and add the new one rather than overwriting. Decisions that replace others say so on both sides.
 
-## Tools
-
-| Tool | Does | Delegation cell |
-|---|---|---|
-| `tools/recheck.py` | after data changes: fills blanks that have one right answer (with an undo log), lists everything else for a person, recomputed every run | all four |
-| `tools/close_out.py` | runs the checks for files that changed; unhandled warnings fail; as a Stop hook it keeps a session from ending with checks pending | verification |
-| `tools/script_contract.py` | every changed script declares input/output, has a selftest that close-out runs, and does not swallow errors | verification |
-| `tools/session_lock.py` | two AI sessions never edit the same branch, file or test device at once | coordination |
-
 ## Demo
 
 `demo/` is a one-page team dashboard with invented data: a fictional app team (Product, Engineering, Design as roles) with issues, tasks, releases, analysis and team chat, in English and Korean. Its **Needs a look** list runs the same rules as `examples/rules.py`:
