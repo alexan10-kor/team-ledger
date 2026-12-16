@@ -4,9 +4,9 @@
 
 **Rules and small tools for a product team where every person works with an AI assistant.** Decisions reach the shipped product, and the AI changes only what has one right answer.
 
-[Try it](#try-it) · [Demo](#demo) · [Delegation matrix](docs/delegation-matrix.md)
+[Live demo](https://team-ledger-demo.alexandrite10.workers.dev) · [Try it](#try-it) · [Delegation matrix](docs/delegation-matrix.md)
 
-Three people and three assistants produce a lot of changes. A decision made in chat misses the spec; a task stays open after its spec shipped; a build points at the wrong commit. team-ledger keeps one shared record and, after every change, recomputes what is out of step. It fills a blank when there is exactly one right answer, logs the fill so a script can undo it, and lists everything else for a person with the reason.
+In such a team the record drifts: an issue's conclusion still rests on a decision that was replaced, a task stays open after its spec shipped, a build's commit is blank or points at the wrong tag. `tools/recheck.py` reads one shared record and recomputes what is out of step each time it runs. It fills a blank only when there is exactly one right answer, logs the fill so a script can undo it, and lists everything else for a person with the reason.
 
 ```mermaid
 flowchart LR
@@ -88,6 +88,8 @@ Changing fields carry their history: when a value is corrected, close the old on
 - fill a blank that has one right answer, then undo it;
 - see which fields stay with a person (switch the viewer between Product, Engineering and Design);
 - leave an item as it is, with a reason.
+
+Open it at **https://team-ledger-demo.alexandrite10.workers.dev** (no sign-in), or run it locally:
 
 ```bash
 cd demo && npm install && npx wrangler dev     # http://localhost:8787 (Node 22+)

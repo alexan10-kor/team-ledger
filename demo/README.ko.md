@@ -6,6 +6,8 @@
 
 화면 글은 영어와 한국어 두 가지입니다. 위쪽 버튼으로 바꾸거나 `/?lang=ko` · `/?lang=en`으로 엽니다.
 
+올려 둔 사본: https://team-ledger-demo.alexandrite10.workers.dev
+
 ## 화면 구성
 
 | 부분 | 볼 것 |

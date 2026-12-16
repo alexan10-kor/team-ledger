@@ -6,6 +6,8 @@ A one-page team dashboard with invented data, showing the record and the recheck
 
 The page has English and Korean screen text. Switch with the buttons at the top, or open `/?lang=ko` / `/?lang=en`.
 
+Hosted copy: https://team-ledger-demo.alexandrite10.workers.dev
+
 ## What it shows
 
 | Part | What to look at |
