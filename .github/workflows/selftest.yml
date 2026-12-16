@@ -4,15 +4,19 @@ jobs:
   close-out:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.9", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
+      # setup-python no longer ships 3.9 for current Ubuntu runners; uv installs any CPython build
+      - uses: astral-sh/setup-uv@v6
+      - name: python ${{ matrix.python }} first on PATH
+        run: |
+          uv venv --python ${{ matrix.python }} "$RUNNER_TEMP/py"
+          echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: all checks in close_out.json
-        run: python3 tools/close_out.py --all
+        run: python3 --version && python3 tools/close_out.py --all
