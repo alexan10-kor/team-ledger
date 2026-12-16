@@ -1,0 +1,205 @@
+{
+ "tags": [
+  "B-13-submitted",
+  "B-14-submitted"
+ ],
+ "decisions": [
+  {
+   "id": "D-0003",
+   "title": "A reading streak resets after 2 missed days",
+   "status": "superseded",
+   "superseded_by": "D-0009"
+  },
+  {
+   "id": "D-0009",
+   "title": "A reading streak resets after 3 missed days",
+   "status": "active"
+  },
+  {
+   "id": "D-0010",
+   "title": "Club invites work by link only, no contact upload",
+   "status": "active"
+  }
+ ],
+ "issues": [
+  {
+   "id": "I-0011",
+   "title": "Dark mode in the first version?",
+   "conclusion": "Not in 1.x"
+  },
+  {
+   "id": "I-0012",
+   "title": "How many missed days before a streak resets?",
+   "conclusion": "Reset after 2 missed days",
+   "based_on": "D-0003"
+  },
+  {
+   "id": "I-0014",
+   "title": "Who can see club notes?",
+   "conclusion": "Club members only"
+  },
+  {
+   "id": "I-0015",
+   "title": "Show progress as pages or minutes?",
+   "conclusion": ""
+  },
+  {
+   "id": "I-0016",
+   "title": "Reminder time: fixed at 8 pm, or set by each reader?",
+   "conclusion": "Set by each reader"
+  },
+  {
+   "id": "I-0017",
+   "title": "Free plan: how many clubs can one reader join?",
+   "conclusion": ""
+  }
+ ],
+ "builds": [
+  {
+   "id": "B-12",
+   "commit": "e41f09c",
+   "state": "old"
+  },
+  {
+   "id": "B-13",
+   "commit": "tag:B-12-submitted",
+   "state": "current"
+  },
+  {
+   "id": "B-14",
+   "commit": "",
+   "state": "next"
+  }
+ ],
+ "specs": [
+  {
+   "id": "S-0048",
+   "title": "Club invite link",
+   "stage": "shipped",
+   "build": "B-13"
+  },
+  {
+   "id": "S-0050",
+   "title": "Daily reading reminder",
+   "stage": "shipped",
+   "build": "B-13"
+  },
+  {
+   "id": "S-0051",
+   "title": "Reading streak",
+   "stage": "in progress",
+   "build": "B-14"
+  },
+  {
+   "id": "S-0052",
+   "title": "Progress display: pages or minutes",
+   "stage": "draft"
+  },
+  {
+   "id": "S-0053",
+   "title": "Club notes",
+   "stage": "in progress",
+   "build": "B-14"
+  },
+  {
+   "id": "S-0054",
+   "title": "Nightly cleanup of expired push tokens",
+   "stage": "in progress"
+  },
+  {
+   "id": "S-0055",
+   "title": "Book search by ISBN",
+   "stage": "in progress"
+  },
+  {
+   "id": "S-0056",
+   "title": "Store page refresh",
+   "stage": "beta",
+   "build": "B-14"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "T-0131",
+   "title": "Invite link analytics event",
+   "spec": "S-0048",
+   "status": "open",
+   "due": "2026-02-27"
+  },
+  {
+   "id": "T-0140",
+   "title": "Streak counter and reset logic",
+   "spec": "S-0051",
+   "status": "done",
+   "due": "2026-02-25"
+  },
+  {
+   "id": "T-0141",
+   "title": "Streak flame illustration",
+   "spec": "S-0051",
+   "status": "done",
+   "due": "2026-02-26"
+  },
+  {
+   "id": "T-0150",
+   "title": "Club notes editor layout",
+   "spec": "S-0053",
+   "status": "open",
+   "due": "2026-03-03"
+  },
+  {
+   "id": "T-0151",
+   "title": "Club notes sync API",
+   "spec": "S-0053",
+   "status": "open",
+   "due": "2026-03-08"
+  },
+  {
+   "id": "T-0152",
+   "title": "Club notes empty-state copy",
+   "spec": "S-0053",
+   "status": "open",
+   "due": "2026-03-04"
+  },
+  {
+   "id": "T-0153",
+   "title": "Privacy wording for club notes",
+   "spec": "S-0053",
+   "status": "open",
+   "due": "2026-03-01"
+  },
+  {
+   "id": "T-0160",
+   "title": "Delete expired push tokens every night",
+   "spec": "S-0054",
+   "status": "done",
+   "due": "2026-02-24"
+  },
+  {
+   "id": "T-0161",
+   "title": "Beta release notes for build 14",
+   "status": "open",
+   "due": "2026-03-02",
+   "spec": null
+  },
+  {
+   "id": "T-0162",
+   "title": "Onboarding screenshots for the store page",
+   "status": "open",
+   "spec": null
+  },
+  {
+   "id": "T-0163",
+   "title": "Crash when a club has no members left",
+   "status": "open",
+   "due": "2026-03-06",
+   "spec": null
+  },
+  {
+   "id": "T-0164",
+   "title": "Check the reminder opt-out rate",
+   "status": "open",
+   "spec": null
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {"name": "close-out selftest", "paths": ["tools/close_out.py"], "command": "python3 tools/close_out.py --selftest"},
+  {"name": "script contract selftest", "paths": ["tools/script_contract.py"], "command": "python3 tools/script_contract.py --selftest"},
+  {"name": "script contract", "paths": ["tools"], "ext": [".py", ".sh"], "command": "python3 tools/script_contract.py --exclude examples/"},
+  {"name": "recheck selftest", "paths": ["tools/recheck.py"], "command": "python3 tools/recheck.py --selftest"},
+  {"name": "recheck example runs", "paths": ["tools/recheck.py", "examples"], "command": "python3 tools/recheck.py --store examples/store.json --rules examples/rules.py"},
+  {"name": "session lock selftest", "paths": ["tools/session_lock.py"], "command": "python3 tools/session_lock.py --selftest"},
+  {"name": "demo matches the tools", "paths": ["demo/public", "demo/src", "demo/test", "examples", "tools/recheck.py"], "ext": [".js", ".mjs", ".json", ".py"], "command": "node demo/test/parity.mjs"},
+  {"name": "demo scripts parse", "paths": ["demo/public", "demo/src"], "ext": [".js"], "command": "node --check demo/public/app.js && node --check demo/src/worker.js"}
+ ]
+}
