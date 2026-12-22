@@ -450,7 +450,7 @@ button.nw:hover{background:var(--g)}
 .nar .cr>button:first-child{flex:1 0 100%;min-height:44px}
 .nar .cr>small{max-width:60%}
 .nar .cf{height:44px}
-.nar .cls footer .btn{width:100%}
+.nar .cls footer .btn{flex:none}
 @media (max-width:979px){html{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}
