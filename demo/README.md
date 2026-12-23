@@ -12,9 +12,9 @@ Hosted copy: https://team-ledger-demo.alexandrite10.workers.dev
 
 | Part | What to look at |
 |---|---|
-| First things | Up to three cards for the role you view as: questions waiting for you, meeting issues you decide, tasks past due or waiting on you |
+| First things | Up to three cards for the role you view as, each listing up to three things to do: questions waiting for you, meeting issues you decide, tasks past due or waiting on you. Press a row to open that one |
 | Four stages | Issues → Tasks → Release → Analysis. Every record sits in the first group it matches; a spec moves between stages by its own state (open tasks, unconfirmed issues, done tasks) |
-| Team chat | Messages, and questions to a role that stay listed until answered. The composer also adds a task or an issue |
+| Team chat | Messages, and questions to a role that stay listed until answered. What the AI assistants wrote is kept in its own tab, one line each. Record IDs and web addresses in the text are links. The composer also adds a task or an issue |
 | Needs a look | The recheck list, computed with the same rules as `examples/rules.py` and `tools/recheck.py`. Blank fields with one right answer can be filled (and undone); everything else is listed for a person with the reason, and can be left as is with a reason |
 | Viewing as | Switch between Product, Engineering and Design. Only Product confirms an issue or sets a spec's stage and release, as in [docs/delegation-matrix.md](../docs/delegation-matrix.md) |
 
@@ -51,7 +51,7 @@ This needs a Cloudflare account; the free plan is enough (Durable Objects with S
 | Screen text in two languages | `public/i18n.js` |
 | Page: same layout and visual system as the team dashboard it was taken from | `public/index.html`, `public/app.js`, `public/app.css` |
 | Icons: [Phosphor Icons](https://phosphoricons.com) 2.1.1, bold weight, MIT license (notice kept in the file) | `public/icons.js` |
-| Font: [SUIT](https://sun.fo/suit) 2.040, SIL Open Font License 1.1, split into two WOFF2 files | `public/fonts/` (license: `SUIT-OFL.txt`) |
+| Font: the Apple system font where there is one, otherwise [SUIT](https://sun.fo/suit) 2.040, SIL Open Font License 1.1, split into two WOFF2 files | `public/fonts/` (license: `SUIT-OFL.txt`) |
 | Worker: one Durable Object per visitor (cookie `space`), 3-day cleanup alarm, reset | `src/worker.js` |
 | Check that the demo and the Python tools agree | `test/parity.mjs` |
 

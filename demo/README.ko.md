@@ -12,9 +12,9 @@
 
 | 부분 | 볼 것 |
 |---|---|
-| 먼저 할 일 | 보는 사람 기준으로 최대 세 장: 나를 기다리는 질문, 내가 정할 회의 안건, 마감 지난 작업과 내 답을 기다리는 작업 |
+| 먼저 할 일 | 보는 사람 기준으로 최대 세 장, 한 장에 할 일을 최대 세 줄까지 보입니다: 나를 기다리는 질문, 내가 정할 회의 안건, 마감 지난 작업과 내 답을 기다리는 작업. 줄을 누르면 그 할 일이 열립니다 |
 | 네 단계 | 안건 → 작업 → 배포 → 분석. 항목은 처음 맞는 묶음 하나에만 들어가고, 스펙은 열린 작업 · 미확정 안건 · 끝난 작업에 따라 단계를 옮겨 다닙니다 |
-| 팀 대화 | 말과 질문. 역할을 골라 보낸 질문은 답이 올 때까지 목록에 남습니다. 같은 칸에서 작업이나 안건도 더합니다 |
+| 팀 대화 | 말과 질문. 역할을 골라 보낸 질문은 답이 올 때까지 목록에 남습니다. AI가 쓴 글은 따로 탭에 한 줄씩 보이고, 글 안의 항목 번호와 웹 주소는 누르면 열립니다. 같은 칸에서 작업이나 안건도 더합니다 |
 | 다시 볼 것 | `examples/rules.py` · `tools/recheck.py`와 같은 규칙으로 계산한 목록입니다. 답이 하나인 빈 칸은 채우고 되돌릴 수 있고, 나머지는 까닭과 함께 사람에게 보이며 까닭을 적어 그대로 둘 수 있습니다 |
 | 보는 사람 | 기획 · 개발 · 디자인을 바꿔 봅니다. 안건 확정과 스펙의 단계 · 빌드는 기획만 정합니다([docs/delegation-matrix.md](../docs/delegation-matrix.md)) |
 
@@ -51,7 +51,7 @@ Cloudflare 계정이 필요하고 무료 요금제로 됩니다(SQLite 저장소
 | 두 언어의 화면 글 | `public/i18n.js` |
 | 화면: 원래 팀 대시보드와 같은 배치 · 시각 체계 | `public/index.html`, `public/app.js`, `public/app.css` |
 | 아이콘: [Phosphor Icons](https://phosphoricons.com) 2.1.1 bold, MIT 라이선스(파일 안에 고지 유지) | `public/icons.js` |
-| 글꼴: [SUIT](https://sun.fo/suit) 2.040, SIL Open Font License 1.1, WOFF2 두 파일로 나눔 | `public/fonts/`(라이선스: `SUIT-OFL.txt`) |
+| 글꼴: 애플 기기는 기본 글꼴, 그 밖에는 [SUIT](https://sun.fo/suit) 2.040, SIL Open Font License 1.1, WOFF2 두 파일로 나눔 | `public/fonts/`(라이선스: `SUIT-OFL.txt`) |
 | Worker: 방문자마다 Durable Object 하나(쿠키 `space`), 3일 뒤 비우기, 처음 상태로 | `src/worker.js` |
 | 시연판과 파이썬 도구가 같은 결과를 내는지 보는 검사 | `test/parity.mjs` |
 

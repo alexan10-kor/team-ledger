@@ -184,18 +184,18 @@ export function count(store, stage) {
 /** Open questions in team chat: asked of someone, not answered yet. */
 export const questions = store => store.messages.filter(m => m.to && !m.answered_by);
 
-/** "First things": who is waiting on me → meeting issues → past due → ready to start. At most three. */
+/** "First things": who is waiting on me → meeting issues → past due → ready to start. At most three groups, each with up to three rows. */
 export function firsts(store, me, today) {
   const A = [], G = Object.fromEntries(groups(store, 'tasks', me, me, today).map(g => [g.k, g.L])), meet = meeting(store, today);
   const by = {};
   questions(store).filter(q => q.to === me).forEach(q => (by[q.who] ??= []).push(q));
-  for (const [who, L] of Object.entries(by)) A.push({ key: 'fQuestions', p: { who, n: L.length }, sub: L.map(q => q.title), act: 'answer', go: L[0].id, primary: true });
-  const mi = meet ? store.issues.filter(i => meet.issues.includes(i.id) && !confirmed(i) && i.state !== 'hold' && (i.deciders || []).includes(me)) : [];
-  if (mi.length) A.push({ key: 'fMeeting', p: { n: mi.length }, sub: mi.map(i => i.title), act: 'decide', go: mi[0].id, primary: true });
-  if (G.tome) A.push({ key: 'fToMe', p: { n: G.tome.length }, sub: G.tome.map(t => t.title), act: 'reply', go: G.tome[0].id, primary: true });
-  if (G.late) A.push({ key: 'fLate', p: { n: G.late.length }, sub: G.late.map(t => t.title), act: 'open', go: G.late[0].id });
-  if (G.soon) A.push({ key: 'fSoon', p: { n: G.soon.length }, sub: G.soon.map(t => t.title), act: 'open', go: G.soon[0].id });
-  if (G.now) A.push({ key: 'fNow', p: { n: G.now.length }, sub: G.now.slice(0, 3).map(t => t.title), act: 'pick', go: G.now[0].id });
+  const add = (key, list, p = {}, row = () => ({})) => list?.length && A.push({ key, p: { ...p, n: list.length }, rows: list.slice(0, 3).map(x => ({ id: x.id, title: x.title, ...row(x) })), first: list[0].id });
+  for (const [who, L] of Object.entries(by)) add('fQuestions', L, { who }, q => ({ asked: q.at.slice(0, 10), answer: true }));
+  add('fMeeting', meet ? store.issues.filter(i => meet.issues.includes(i.id) && !confirmed(i) && i.state !== 'hold' && (i.deciders || []).includes(me)) : []);
+  add('fToMe', G.tome, {}, t => ({ who: t.owner }));
+  add('fLate', G.late, {}, t => ({ due: t.due }));
+  add('fSoon', G.soon, {}, t => ({ due: t.due }));
+  add('fNow', G.now);
   return A.slice(0, 3);
 }
 

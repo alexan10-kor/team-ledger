@@ -17,7 +17,7 @@ const pickLang = () => {
   if (q in STR) { localStorage.setItem('lang', q); return q; }
   return localStorage.getItem('lang') || ((navigator.language || '').startsWith('ko') ? 'ko' : 'en');
 };
-const S = { lang: pickLang(), me: localStorage.getItem('me') || 'product', f: null, open: null, lane: null, q: '', chat: true, nar: false, look: false, kind: 'msg', taskWho: null, replyTo: null, ackFor: null, qf: { r: true }, qo: null, more: {}, U: {}, edit: {} };
+const S = { lang: pickLang(), me: localStorage.getItem('me') || 'product', f: null, open: null, lane: null, q: '', chat: true, nar: false, look: false, kind: 'msg', ai: false, ao: null, taskWho: null, replyTo: null, ackFor: null, qf: { r: true }, qo: null, more: {}, U: {}, edit: {} };
 let store = null, today = null, product = null, app;
 const T = (k, p) => tr(S.lang, k, p);
 const X = v => L.txt(v, S.lang);
@@ -104,10 +104,10 @@ function spark(vals, big = false) {
 
 /* ── first things ── */
 const COVER = { fMeeting: 'issuesmeet', fToMe: 'taskstome', fLate: 'taskslate', fSoon: 'taskssoon', fNow: 'tasksnow' };
-const ACT = { answer: 'aAnswer', decide: 'aDecide', reply: 'aReply', open: 'aOpen', pick: 'aPick' };
 function firstCards(FR) {
   if (!FR.length) return `<p class="nt">${T('nothingNow')}</p>`;
-  return FR.map((f, n) => `<button class="fk" data-do="${f.act === 'answer' ? 'answer' : 'item'}" data-id="${f.go}"><i class="num">${n + 1}</i><span class="fa"><b>${esc(T(f.key, { ...f.p, who: f.p.who ? T(f.p.who) : '' }))}</b><small>${esc(f.sub.map(X).join(' · '))}</small></span><span class="fw"><small></small><u class="${f.primary ? 'y' : ''}">${T(ACT[f.act])}${f.primary ? '' : ic('right')}</u></span></button>`).join('');
+  const side = r => (r.asked ? T('askedOn', { date: sd(r.asked) }) : r.due ? T('dueOn', { date: sd(r.due) }) : r.who ? T(r.who) : '');
+  return FR.map((f, n) => `<section class="fk"><h3><i class="num">${n + 1}</i><b>${esc(T(f.key, { ...f.p, who: f.p.who ? T(f.p.who) : '' }))}</b>${f.p.n > 3 && COVER[f.key] ? `<button data-do="item" data-id="${f.first}">${esc(T('seeAll'))}${ic('right')}</button>` : ''}</h3><ul>${f.rows.map(r => `<li><button data-do="${r.answer ? 'answer' : 'item'}" data-id="${r.id}"><span>${esc(X(r.title))}</span><small class="num">${esc(side(r))}</small>${ic('right')}</button></li>`).join('')}</ul></section>`).join('');
 }
 
 /* ── the four stages ── */
@@ -145,7 +145,7 @@ const lk = (id, tx, o = {}) => `<button class="lk" data-do="item" data-id="${id}
 const ln = (tx, o = {}) => `<div class="lk st">${o.who !== undefined ? p(o.who) : ic(o.ic || 'check')}<span>${esc(tx)}</span>${o.pl || ''}</div>`;
 const sec = (t, b, n = '') => (b ? `<section class="sc"><h3>${esc(t)}${n !== '' ? `<span class="num">${n}</span>` : ''}</h3>${b}</section>` : '');
 const fold = (id, k, t, b, n) => (b ? `<section class="fo${S.more[id + k] ? ' on' : ''}" data-f="${k}"><button data-do="fold" data-k="${id + k}" aria-expanded="${!!S.more[id + k]}">${esc(t)}${n ? `<span class="num">${n}</span>` : ''}${ic('down')}</button><div class="ex"><div><div class="fb2">${b}</div></div></div></section>` : '');
-const recs = id => store.logs.filter(l => l.target === id).map(l => `<blockquote>${esc(X(l.text))}<cite>${p(l.by)}<span>${fd(l.date)}</span></cite></blockquote>`).join('');
+const recs = id => store.logs.filter(l => l.target === id).map(l => `<blockquote>${linkify(X(l.text))}<cite>${p(l.by)}<span>${fd(l.date)}</span></cite></blockquote>`).join('');
 const recBox = id => `<label class="rcn"><i>${ic('plus')}</i><input data-enter="log/add" data-id="${id}" maxlength="500" placeholder="${esc(T('logPh'))}"></label>`;
 const btn = (b, n) => (b ? `<button class="btn ${b.c || ''}" data-do="${b.do}" ${Object.entries(b.data || {}).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}${b.off ? ' disabled' : ''}>${b.ic ? ic(b.ic) : ''}${esc(b.tx)}${b.c === 'go' ? ic('right') : ''}</button>` : '');
 const flags = id => L.openItems(L.evaluate(store, today).items, store.acks).filter(i => i.go === id).map(i => ln(itemText(i, S.lang), { ic: 'flag' })).join('');
@@ -188,7 +188,7 @@ const DET = {
     const main = done ? null : !mine || held ? null : isP ? { do: 'conclude', data: { id: i.id, st: 'confirmed' }, tx: T('confirm'), c: 'y', off: !ok } : { do: 'conclude', data: { id: i.id, st: 'tentative' }, tx: T('markTentative'), c: 'y', off: !ok };
     return {
       pills: `${L.confirmed(i) ? pill('k', T('pConfirmed'), 'check') : held ? pill('g', T('pHold')) : ''}${i.deciders.map(p).join('')}`,
-      body: `${X(i.note) ? `<p class="org">${esc(X(i.note))}</p>` : ''}${sec(T(done ? 'decidedText' : op.length ? 'decisionOptions' : 'addOption'), form)}${sec(T('basedOn'), d ? lk(d.id, ttl(d), { ic: 'flag', pl: pill(d.status === 'active' ? 'b' : 'g', T('ds_' + d.status)) }) : '')}${done ? '' : sec(T('startsAfter'), gates.map(t => lk(t.id, ttl(t), { who: t.owner })).join(''))}`,
+      body: `${X(i.note) ? `<p class="org">${linkify(X(i.note))}</p>` : ''}${sec(T(done ? 'decidedText' : op.length ? 'decisionOptions' : 'addOption'), form)}${sec(T('basedOn'), d ? lk(d.id, ttl(d), { ic: 'flag', pl: pill(d.status === 'active' ? 'b' : 'g', T('ds_' + d.status)) }) : '')}${done ? '' : sec(T('startsAfter'), gates.map(t => lk(t.id, ttl(t), { who: t.owner })).join(''))}`,
       main, sub: [done && isP ? { do: 'reopenIssue', data: { id: i.id }, ic: 'pencil', tx: T('editDecision') } : null, !done && isP && mine && !held ? { do: 'conclude', data: { id: i.id, st: 'tentative' }, tx: T('markTentative'), off: !ok } : null, !L.confirmed(i) ? { do: 'hold', data: { id: i.id }, ic: held ? 'undo' : 'clock', tx: T(held ? 'unhold' : 'holdBtn') } : null],
       note: mine || done ? (isP ? '' : T('onlyProduct')) : T('onlyProduct'),
       folds: fold(i.id, 'rel', T('related'), rel.join('') + store.tasks.filter(t => t.waits.some(w => w.ref === i.id)).map(t => lk(t.id, ttl(t), { who: t.owner })).join(''), rel.length)
@@ -273,27 +273,40 @@ function lookDialog() {
 /* ── team chat ── */
 const MENTION = new RegExp(`@(${Object.values(STR).flatMap(s => L.ROLES.map(r => s[r])).join('|')}|${L.ROLES.join('|')})`, 'i');
 const mentionOf = tx => { const m = tx.match(MENTION); if (!m) return null; const w = m[1].toLowerCase(); return L.ROLES.find(r => r === w || Object.values(STR).some(s => s[r].toLowerCase() === w)) || null; };
-const linkify = s => esc(s).replace(/\b([TISDXHM]-\d{2,4})\b/g, (m, id) => (rec(id) ? `<button class="rid" data-do="item" data-id="${id}">${id}</button>` : m));
+const LINK = /https?:\/\/[\x21\x23-\x3b\x3d\x3f-\x7e]+|\b[TISDXHM]-\d{2,4}\b/g;   // printable ASCII only, so a Korean particle after an address stays text
+function linkify(s) {
+  s = String(s ?? ''); let o = '', n = 0;
+  for (const m of s.matchAll(LINK)) {
+    let u = m[0], a;
+    if (u[0] === 'h') { u = u.replace(/[.,;:!?'\]]+$/, ''); if (u.endsWith(')') && !u.includes('(')) u = u.replace(/[).,]+$/, ''); a = `<a class="url" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`; }
+    else if (rec(u)) a = `<button class="rid" data-do="item" data-id="${u}" title="${esc(ttl(rec(u)))}">${u}</button>`;
+    else continue;
+    o += esc(s.slice(n, m.index)) + a; n = m.index + u.length;
+  }
+  return o + esc(s.slice(n));
+}
 function talkUpd() {
   const e = $('.talk'), qs = L.questions(store), qm = qs.filter(q => q.to === S.me), qw = qs.filter(q => q.who === S.me);
-  const qrow = (q, mine) => `<div class="qi${S.qo === q.id ? ' on' : ''}"><button data-do="qo" data-id="${q.id}" aria-expanded="${S.qo === q.id}">${p(mine ? q.to : q.who)}<span>${esc(X(q.title))}</span><small class="num">${fd(q.at.slice(0, 10))}</small></button><div class="ex"><div><div class="qx"><p>${esc(X(q.text))}</p>${mine ? '' : `<button class="btn y" data-do="answer" data-id="${q.id}">${T('aAnswer')}</button>`}</div></div></div></div>`;
+  const qrow = (q, mine) => `<div class="qi${S.qo === q.id ? ' on' : ''}"><button data-do="qo" data-id="${q.id}" aria-expanded="${S.qo === q.id}">${p(mine ? q.to : q.who)}<span>${esc(X(q.title))}</span><small class="num">${fd(q.at.slice(0, 10))}</small></button><div class="ex"><div><div class="qx"><p>${linkify(X(q.text))}</p>${mine ? '' : `<button class="btn y" data-do="answer" data-id="${q.id}">${T('aAnswer')}</button>`}</div></div></div></div>`;
   const grp = (k, c, t, L2, mine) => (L2.length ? `<section class="qg${S.qf[k] ? ' on' : ''}"><h3><button class="qt" data-do="qf" data-k="${k}" aria-expanded="${!!S.qf[k]}">${ct(c, L2.length)}<span>${esc(T(t))}</span>${ic('down')}</button></h3><div class="ex"><div>${L2.map(q => qrow(q, mine)).join('')}</div></div></section>` : '');
   const qe = $('.qs', e), qh = grp('r', 'r', 'qForYou', qm) + grp('s', 'g', 'qYouAsked', qw, true);
   if (qe.sig !== qh) { qe.sig = qh; qe.innerHTML = qh; qe.style.setProperty('--n', qe.children.length || 1); }
-  const box = $('.msgs', e), sig = JSON.stringify([S.me, S.lang, store.messages.length, store.messages.map(m => m.answered_by)]);
+  const box = $('.msgs', e), shown = store.messages.filter(m => !!m.ai === S.ai), sig = JSON.stringify([S.me, S.lang, S.ai, S.ai && S.ao, store.messages.length, store.messages.map(m => m.answered_by)]);
   if (box.sig !== sig) {
-    box.sig = sig; let d = '', w = '';
-    box.innerHTML = store.messages.map(m => {
+    const stay = S.ai && box.sig ? box.scrollTop : null; box.sig = sig; let d = '', w = '';
+    $$('.talk .tabs button').forEach(b => b.setAttribute('aria-selected', !!b.dataset.ai === S.ai));
+    box.innerHTML = shown.map(m => {
       const nd = m.at.slice(0, 10); let o = '';
       if (nd !== d) { o = `<div class="day num">${sd(nd)}</div>`; d = nd; w = ''; }
-      const key = m.who + m.ai, same = w === key; w = key;
+      if (S.ai) { const on = S.ao === m.id; return o + `<div class="qi one${on ? ' on' : ''}" id="m-${m.id}"><button data-do="aipost" data-id="${m.id}" aria-expanded="${on}">${p(m.who)}<span>${esc(X(m.text).split('\n')[0])}</span><small class="num">${m.at.slice(11, 16)}</small></button><div class="ex"><div><div class="qx"><p>${linkify(X(m.text))}</p></div></div></div></div>`; }
+      const same = w === m.who; w = m.who;
       const q = m.reply_to && store.messages.find(x => x.id === m.reply_to);
-      return o + `<div class="m${same ? ' same' : ''}${m.who === S.me ? ' mine' : ''}" id="m-${m.id}">${same ? '' : `<div class="mw">${p(m.who)}${m.ai ? '<small>AI</small>' : ''}<small class="num">${m.at.slice(11, 16)}</small></div>`}<div class="mb">${q ? `<button class="ref" data-do="msg" data-id="${q.id}">${ic('reply')}<span>${esc(X(q.title))}</span></button>` : ''}${m.to ? `<span class="ref">${ic('q')}<span>${esc(T('askHint', { who: T(m.to) }))}${m.answered_by ? ` · ${esc(T('answered'))}` : ''}</span></span>` : ''}<span class="b">${linkify(X(m.text))}</span></div></div>`;
+      return o + `<div class="m${same ? ' same' : ''}${m.who === S.me ? ' mine' : ''}" id="m-${m.id}">${same ? '' : `<div class="mw">${p(m.who)}<small class="num">${m.at.slice(11, 16)}</small></div>`}<div class="mb">${q ? `<button class="ref" data-do="msg" data-id="${q.id}">${ic('reply')}<span>${esc(X(q.title))}</span></button>` : ''}${m.to ? `<span class="ref">${ic('q')}<span>${esc(T('askHint', { who: T(m.to) }))}${m.answered_by ? ` · ${esc(T('answered'))}` : ''}</span></span>` : ''}<span class="b">${linkify(X(m.text))}</span></div></div>`;
     }).join('') || `<p class="nt">${T('empty')}</p>`;
-    requestAnimationFrame(() => { box.scrollTop = 1e6; });
+    requestAnimationFrame(() => { box.scrollTop = stay ?? 1e6; });
   }
   $('.rail', e).innerHTML = `${ic('chat')}${qm.length ? `<span>${ct('r', qm.length)}<em>${T('received')}</em></span>` : ''}${qw.length ? `<span>${ct('g', qw.length)}<em>${T('sentShort')}</em></span>` : ''}`;
-  const m = store.messages.at(-1);
+  const m = store.messages.filter(x => !x.ai).at(-1);
   $('.last', e).innerHTML = `<span>${m ? `${p(m.who)}<span class="b">${esc(X(m.text))}</span>` : `<b>${T('teamChat')}</b><span></span>`}${qm.length ? `<span class="lq">${ct('r', qm.length)}${T('received')}</span>` : ''}</span>`;
   e.classList.toggle('open', S.chat);
   paintHint();
@@ -315,7 +328,7 @@ async function sendChat() {
   const a = $('.comp textarea'), text = a.value.trim(); if (!text) return a.focus();
   const k = S.kind;
   const action = k === 'task' ? { type: 'task/add', title: text, owner: S.taskWho || S.me } : k === 'issue' ? { type: 'issue/add', title: text } : { type: 'msg/post', text, to: S.replyTo ? null : mentionOf(text), reply_to: S.replyTo };
-  a.value = '';
+  a.value = ''; S.ai = false;
   const r = await send(action, j => (k !== 'msg' && j.id ? T('added', { id: j.id }) : T('sent')));
   if (r.ok) { S.replyTo = null; S.kind = 'msg'; S.taskWho = null; } else a.value = text;
   draw(); a.focus();
@@ -328,7 +341,7 @@ function mount() {
     <label class="find">${ic('search')}<input type="search" data-search></label>
     <div class="tools"><div class="seg" data-roles></div><div class="seg" data-langs></div><button class="btn" data-do="reset">${ic('undo')}<span data-t="reset"></span></button></div></header>
   <div class="body"><main class="mn"><section class="fi"><div><div class="fc"></div></div></section><div class="ga">${L.STAGES.map(k => `<section class="col" data-c="${k}"><button class="hd" data-do="go" data-stage="${k}" aria-expanded="false"><span>${ic(CI[k])}</span><b></b><em class="num"></em></button><div class="bd"><div class="mini"></div><div class="full"><div class="ls">${k === 'tasks' ? '<div class="tabs" role="tablist"></div>' : k === 'issues' ? `<div class="na"><label class="rcn"><i>${ic('plus')}</i><input data-enter="issue/add" maxlength="140"></label></div>` : ''}<div class="li"></div></div><div class="dp"><div class="db"><div class="dc"></div></div></div></div></div></section>`).join('')}</div></main>
-  <aside class="talk"><div class="pn"><div class="th"><h2>${ic('chat')}<span data-t="teamChat"></span></h2>${ib('right', '', 'data-do="chat"', 'rnd')}</div><div class="qs"></div><div class="msgs" tabindex="-1"></div><button class="last" data-do="chat"></button><div class="cbox"><div class="hint"></div><div class="comp">${ib('plus', '', 'data-do="addmenu"', 'rnd')}<textarea rows="1" maxlength="500"></textarea><button class="send" data-do="send">${ic('send')}</button></div></div></div><button class="rail" data-do="chat"></button></aside></div>
+  <aside class="talk"><div class="pn"><div class="th"><h2>${ic('chat')}<span data-t="teamChat"></span></h2>${ib('right', '', 'data-do="chat"', 'rnd')}</div><div class="qs"></div><div class="tabs" role="tablist"><button role="tab" data-do="chattab" data-t="tabChat"></button><button role="tab" data-do="chattab" data-ai="1" data-t="tabAI"></button></div><div class="msgs" tabindex="-1"></div><button class="last" data-do="chat"></button><div class="cbox"><div class="hint"></div><div class="comp">${ib('plus', '', 'data-do="addmenu"', 'rnd')}<textarea rows="1" maxlength="500"></textarea><button class="send" data-do="send">${ic('send')}</button></div></div></div><button class="rail" data-do="chat"></button></aside></div>
   <div class="toast" role="status"></div><div class="layer"></div>`;
   const a = $('.comp textarea');
   a.oninput = () => { a.style.height = 'auto'; a.style.height = Math.min(a.scrollHeight, 120) + 'px'; paintHint(); };
@@ -418,10 +431,12 @@ document.addEventListener('click', async e => {
     case 'lookbg': if (e.target === b) { S.look = false; draw(); } return;
     case 'chat': S.chat = !S.chat; return draw();
     case 'fold': { const sct = b.parentNode, v = !S.more[d.k]; S.more[d.k] = v; sct.classList.toggle('on', v); b.setAttribute('aria-expanded', v); return; }
+    case 'chattab': S.ai = !!d.ai; return talkUpd();
+    case 'aipost': S.ao = S.ao === x ? null : x; return talkUpd();
     case 'qf': S.qf[d.k] = !S.qf[d.k]; $('.qs').sig = null; return talkUpd();
     case 'qo': S.qo = S.qo === x ? null : x; $('.qs').sig = null; return talkUpd();
-    case 'answer': S.chat = true; S.replyTo = x; S.kind = 'msg'; draw(); $('.comp textarea').focus(); document.getElementById('m-' + x)?.scrollIntoView({ block: 'center' }); return;
-    case 'msg': S.chat = true; draw(); document.getElementById('m-' + x)?.scrollIntoView({ block: 'center' }); return;
+    case 'answer': S.chat = true; S.ai = false; S.replyTo = x; S.kind = 'msg'; draw(); $('.comp textarea').focus(); document.getElementById('m-' + x)?.scrollIntoView({ block: 'center' }); return;
+    case 'msg': S.chat = true; S.ai = false; draw(); document.getElementById('m-' + x)?.scrollIntoView({ block: 'center' }); return;
     case 'unreply': S.replyTo = null; return paintHint();
     case 'unkind': S.kind = 'msg'; S.taskWho = null; return paintHint();
     case 'whocycle': S.taskWho = L.ROLES[(L.ROLES.indexOf(S.taskWho || S.me) + 1) % 3]; return paintHint();
