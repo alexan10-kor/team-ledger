@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// input: demo/public/seed.js, ledger.js, i18n.js; examples/store.json; tools/recheck.py with examples/rules.py
+// input: demo/public/seed.js, ledger.js, i18n.js, files.js, files/; examples/store.json; tools/recheck.py with examples/rules.py
 // output: pass/fail lines; exit 0 when the demo and the Python tools agree, 1 otherwise
 //
 // Checks that the demo shows what the repository's tools compute:
@@ -8,17 +8,19 @@
 //   3. the demo's own starting data (dated today) also matches tools/recheck.py
 //   4. a fix the demo applies can be undone; a field only a person sets is never changed by recheck/apply
 //   5. both languages have the same screen-text keys
+//   6. every file in the shared folder exists in demo/public/files/ with the size the list shows
 // Usage: node demo/test/parity.mjs            (from the repository root or anywhere)
 //        node demo/test/parity.mjs --write    (rewrite examples/store.json from the seed, then check)
 
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, statSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluate, toRulesStore, act, todayUTC } from '../public/ledger.js';
 import { seed, SNAPSHOT_DAY } from '../public/seed.js';
 import { STR, itemText } from '../public/i18n.js';
+import { FILES } from '../public/files.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const storePath = join(root, 'examples', 'store.json');
@@ -73,6 +75,11 @@ check('an acknowledged item needs a reason', !act(s, { type: 'recheck/ack', key:
 // 5. screen text in both languages
 const en = Object.keys(STR.en).sort(), ko = Object.keys(STR.ko).sort();
 check('English and Korean screen text have the same keys', JSON.stringify(en) === JSON.stringify(ko), `only en: ${en.filter(x => !ko.includes(x))} | only ko: ${ko.filter(x => !en.includes(x))}`);
+
+// 6. the shared folder: every listed file is there, with the size shown
+const flat = f => (f.items ? f.items.flatMap(flat) : [f]), perLang = v => (typeof v === 'object' ? [v.en, v.ko] : [v]);
+const wrong = flat(FILES).flatMap(f => perLang(f.src).map((src, i) => { const n = statSync(join(root, 'demo', 'public', 'files', src), { throwIfNoEntry: false })?.size; return n === perLang(f.size)[i] ? null : `${src}: listed ${perLang(f.size)[i]}, found ${n ?? 'no file'}`; })).filter(Boolean);
+check('shared files exist with the listed sizes', !wrong.length, wrong.join(' | '));
 
 console.log(`parity: ${failed.length ? `${failed.length} failed` : 'pass'}`);
 process.exit(failed.length ? 1 : 0);

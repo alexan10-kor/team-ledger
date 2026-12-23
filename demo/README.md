@@ -15,6 +15,7 @@ Hosted copy: https://team-ledger-demo.alexandrite10.workers.dev
 | First things | Up to three cards for the role you view as, each listing up to three things to do: questions waiting for you, meeting issues you decide, tasks past due or waiting on you. Press a row to open that one |
 | Four stages | Issues → Tasks → Release → Analysis. Every record sits in the first group it matches; a spec moves between stages by its own state (open tasks, unconfirmed issues, done tasks) |
 | Team chat | Messages, and questions to a role that stay listed until answered. What the AI assistants wrote is kept in its own tab, one line each. Record IDs and web addresses in the text are links. The composer also adds a task or an issue |
+| Files | The team's shared folder: open folders, preview images and PDFs, open a file in a new tab, download it. The files are invented and come with the demo. In the team's dashboard this list is read from a Drive folder by the server; nothing here connects to a drive |
 | Needs a look | The recheck list, computed with the same rules as `examples/rules.py` and `tools/recheck.py`. Blank fields with one right answer can be filled (and undone); everything else is listed for a person with the reason, and can be left as is with a reason |
 | Viewing as | Switch between Product, Engineering and Design. Only Product confirms an issue or sets a spec's stage and release, as in [docs/delegation-matrix.md](../docs/delegation-matrix.md) |
 
@@ -48,6 +49,7 @@ This needs a Cloudflare account; the free plan is enough (Durable Objects with S
 |---|---|
 | Starting data (English and Korean text, dates set from the visitor's day) | `public/seed.js` |
 | Grouping, counting, recheck rules and every action, as pure functions shared by the page, the Worker and the test | `public/ledger.js` |
+| Shared folder: the list, the window, and the invented files (PDFs set in SUIT) | `public/files.js`, `public/filewindow.js`, `public/files/` |
 | Screen text in two languages | `public/i18n.js` |
 | Page: same layout and visual system as the team dashboard it was taken from | `public/index.html`, `public/app.js`, `public/app.css` |
 | Icons: [Phosphor Icons](https://phosphoricons.com) 2.1.1, bold weight, MIT license (notice kept in the file) | `public/icons.js` |

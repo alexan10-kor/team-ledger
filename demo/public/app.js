@@ -6,6 +6,7 @@
 import * as L from './ledger.js';
 import { t as tr, itemText, STR } from './i18n.js';
 import { IC } from './icons.js';
+import { fileWindow } from './filewindow.js';
 
 /* ── helpers ── */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -39,6 +40,8 @@ const sd = iso => (S.lang === 'ko' ? `${fd(iso)}(${wd(iso)})` : `${wd(iso)} ${fd
 const dday = iso => { const n = L.daysBetween(iso, today); return n === 0 ? T('today') : n > 0 ? T('inDays', { n }) : T('daysLate', { n: -n }); };
 const num = (v, u) => `${typeof v === 'number' ? v.toLocaleString(S.lang === 'ko' ? 'ko-KR' : 'en-US', { maximumFractionDigits: 1 }) : v}${u || ''}`;
 const label = ([k, q = {}]) => T(k, { ...q, date: q.date ? fd(q.date) : undefined });
+
+const files = fileWindow({ $, $$, esc, ic, ib, T, X, S, day: n => fd(L.addDays(today, n)) });
 
 /* ── network ── */
 async function load(path, body) {
@@ -338,7 +341,7 @@ async function sendChat() {
 function mount() {
   app.innerHTML = `<div class="demo"><span data-banner></span><b data-product></b></div>
   <header class="top"><div class="now"><span><small data-t="storeBuild"></small><b data-as></b></span><span><small data-t="nextBuild"></small><b data-nx></b></span><button class="mt2" data-do="go" data-stage="issues"><small data-t="meetingTop"></small><b class="num" data-mt></b></button><button class="mt2 lk2" data-do="look"><small data-t="needsLook"></small><b data-lk></b></button></div>
-    <label class="find">${ic('search')}<input type="search" data-search></label>
+    <div class="fnd"><button class="fvo" data-do="files" aria-haspopup="dialog">${ic('folder')}<span data-t="files"></span></button><label class="find">${ic('search')}<input type="search" data-search></label></div>
     <div class="tools"><div class="seg" data-roles></div><div class="seg" data-langs></div><button class="btn" data-do="reset">${ic('undo')}<span data-t="reset"></span></button></div></header>
   <div class="body"><main class="mn"><section class="fi"><div><div class="fc"></div></div></section><div class="ga">${L.STAGES.map(k => `<section class="col" data-c="${k}"><button class="hd" data-do="go" data-stage="${k}" aria-expanded="false"><span>${ic(CI[k])}</span><b></b><em class="num"></em></button><div class="bd"><div class="mini"></div><div class="full"><div class="ls">${k === 'tasks' ? '<div class="tabs" role="tablist"></div>' : k === 'issues' ? `<div class="na"><label class="rcn"><i>${ic('plus')}</i><input data-enter="issue/add" maxlength="140"></label></div>` : ''}<div class="li"></div></div><div class="dp"><div class="db"><div class="dc"></div></div></div></div></div></section>`).join('')}</div></main>
   <aside class="talk"><div class="pn"><div class="th"><h2>${ic('chat')}<span data-t="teamChat"></span></h2>${ib('right', '', 'data-do="chat"', 'rnd')}</div><div class="qs"></div><div class="tabs" role="tablist"><button role="tab" data-do="chattab" data-t="tabChat"></button><button role="tab" data-do="chattab" data-ai="1" data-t="tabAI"></button></div><div class="msgs" tabindex="-1"></div><button class="last" data-do="chat"></button><div class="cbox"><div class="hint"></div><div class="comp">${ib('plus', '', 'data-do="addmenu"', 'rnd')}<textarea rows="1" maxlength="500"></textarea><button class="send" data-do="send">${ic('send')}</button></div></div></div><button class="rail" data-do="chat"></button></aside></div>
@@ -363,7 +366,7 @@ function draw() {
   $('.mt2:not(.lk2)').classList.toggle('on', !!m?.now);
   const ev = L.evaluate(store, today), nLook = L.openItems(ev.items, store.acks).length + ev.fixes.length;
   $('[data-lk]').innerHTML = ct(nLook ? 'r' : '', nLook); $('.lk2').classList.toggle('has', nLook > 0);
-  const fi = $('[data-search]'); fi.placeholder = T('searchPh'); fi.setAttribute('aria-label', T('searchPh')); if (document.activeElement !== fi) fi.value = S.q;
+  const fi = $('[data-search]'); $('.fvo').setAttribute('aria-label', T('files')); fi.placeholder = T('searchPh'); fi.setAttribute('aria-label', T('searchPh')); if (document.activeElement !== fi) fi.value = S.q;
   $('[data-roles]').innerHTML = L.ROLES.map(r => `<button data-do="me" data-r="${r}" aria-pressed="${r === S.me}" title="${esc(T('viewingAs'))}">${esc(T(r))}</button>`).join('');
   $('[data-langs]').innerHTML = Object.keys(STR).map(l => `<button data-do="lang" data-l="${l}" aria-pressed="${l === S.lang}" title="${STR[l].langName}" lang="${l}">${l.toUpperCase()}</button>`).join('');
   $('[data-do="reset"]').title = T('reset'); $('.th .ib').setAttribute('aria-label', T('hideChat')); $('[data-do="addmenu"]').setAttribute('aria-label', T('addTask'));
@@ -427,6 +430,7 @@ document.addEventListener('click', async e => {
     case 'lane': S.lane = d.r; return go('tasks', null);
     case 'me': S.me = d.r; S.lane = null; S.replyTo = null; S.U = {}; S.edit = {}; localStorage.setItem('me', S.me); return draw();
     case 'lang': S.lang = d.l; localStorage.setItem('lang', d.l); return draw();
+    case 'files': return files.open(b);
     case 'look': S.look = !S.look; S.ackFor = null; return draw();
     case 'lookbg': if (e.target === b) { S.look = false; draw(); } return;
     case 'chat': S.chat = !S.chat; return draw();
@@ -514,7 +518,7 @@ addEventListener('hashchange', () => { const h = decodeURIComponent(location.has
   new ResizeObserver(() => {
     if (app.clientWidth === pw) return; pw = app.clientWidth;
     const n = app.clientWidth < 980; app.classList.add('nofx');
-    if (n !== S.nar) { S.nar = n; S.chat = !n; draw(); } else lay();
+    if (n !== S.nar) { S.nar = n; S.chat = !n; draw(); files.refit(); } else lay();
     requestAnimationFrame(() => app.classList.remove('nofx'));
   }).observe(app);
 })();

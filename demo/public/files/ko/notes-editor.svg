@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="720" viewBox="0 0 760 720" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI','Malgun Gothic',sans-serif">
+  <rect width="760" height="720" fill="#eef1f6"/>
+  <text x="210" y="44" text-anchor="middle" font-size="15" fill="#5b6780">모임의 메모 목록</text>
+  <g transform="translate(60 64)"><rect width="300" height="620" rx="40" fill="#fff" stroke="#c9d1df" stroke-width="2"/>
+    <text x="24" y="74" font-size="24" font-weight="700" fill="#1d2742">모임 메모</text>
+    <rect x="16" y="100" width="268" height="80" rx="14" fill="#f3f5f9"/>
+    <text x="32" y="133" font-size="15" font-weight="600" fill="#1d2742">88쪽의 지도</text>
+    <text x="32" y="157" font-size="13" fill="#5b6780">2장에 나온 항구와 모양이 같다.</text>
+    <rect x="16" y="192" width="268" height="80" rx="14" fill="#f3f5f9"/>
+    <text x="32" y="225" font-size="15" font-weight="600" fill="#1d2742">금요일에 물어볼 것</text>
+    <text x="32" y="249" font-size="13" fill="#5b6780">이 화자를 믿은 사람이 있을까?</text>
+    <rect x="16" y="284" width="268" height="80" rx="14" fill="#f3f5f9"/>
+    <text x="32" y="317" font-size="15" font-weight="600" fill="#1d2742">등대지기</text>
+    <text x="32" y="341" font-size="13" fill="#5b6780">같은 날짜를 두 번 말한다.</text>
+    <circle cx="248" cy="568" r="26" fill="#3b6fd9"/>
+    <path d="M248 557v22M237 568h22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="550" y="44" text-anchor="middle" font-size="15" fill="#5b6780">메모 쓰기</text>
+  <g transform="translate(400 64)"><rect width="300" height="620" rx="40" fill="#fff" stroke="#c9d1df" stroke-width="2"/>
+    <path d="M32 62l-9 9 9 9" fill="none" stroke="#1d2742" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="150" y="77" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2742">새 메모</text>
+    <text x="276" y="77" text-anchor="end" font-size="15" font-weight="600" fill="#2f5fc4">저장</text>
+    <text x="24" y="124" font-size="13" fill="#5b6780">7장 · 120쪽</text>
+    <text x="24" y="158" font-size="16" fill="#1d2742">등대지기는 등불이 왜 꺼졌는지</text>
+    <text x="24" y="185" font-size="16" fill="#1d2742">끝까지 말하지 않는다. 빠진 한 쪽이</text>
+    <text x="24" y="212" font-size="16" fill="#1d2742">단서인 것 같다.</text>
+    <text x="24" y="350" font-size="13" fill="#5b6780">모임 회원만</text>
+    <text x="276" y="350" text-anchor="end" font-size="13" fill="#5b6780">47자</text>
+    <path d="M1 368h298v212a40 40 0 0 1-40 39H41a40 40 0 0 1-40-39Z" fill="#e4e8f0"/>
+    <rect x="12" y="386" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="40" y="386" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="68" y="386" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="96" y="386" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="124" y="386" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="152" y="386" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="180" y="386" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="208" y="386" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="236" y="386" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="264" y="386" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="26" y="434" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="54" y="434" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="82" y="434" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="110" y="434" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="138" y="434" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="166" y="434" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="194" y="434" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="222" y="434" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="250" y="434" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="54" y="482" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="82" y="482" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="110" y="482" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="138" y="482" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="166" y="482" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="194" y="482" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="222" y="482" width="24" height="38" rx="6" fill="#fff"/>
+    <rect x="74" y="530" width="152" height="38" rx="6" fill="#fff"/>
+  </g>
+</svg>
